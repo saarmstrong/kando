@@ -1,6 +1,6 @@
 # Kanban Reminders
 
-A simple SwiftUI iOS 17+ and macOS 14+ app that turns native Apple Reminders into a lightweight Kanban board.
+A simple SwiftUI iOS 27+ and macOS 27+ app that turns native Apple Reminders into a lightweight Kanban board.
 
 ## GitHub Pages
 
@@ -32,7 +32,7 @@ In GitHub, enable Pages from **Settings → Pages → Deploy from a branch**, th
 
 1. Open `Kanban Reminders.xcodeproj` in Xcode 15+.
 2. Select the `Kanban Reminders` target.
-3. Build and run on iOS 17 or newer, or choose **My Mac** as the run destination for the native macOS 14+ app.
+3. Build and run on iOS 27 or newer, or choose **My Mac** as the run destination for the native macOS 27+ app.
 
 Signing and bundle IDs are read from `Config/Signing.xcconfig`. Public defaults use example identifiers. For local distribution, copy `Config/Personal.xcconfig.example` to `Config/Personal.xcconfig` and set your Apple Developer Team ID and bundle IDs there. `Personal.xcconfig` is ignored by git, and Xcode picks it up automatically through `Signing.xcconfig`.
 
