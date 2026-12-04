@@ -211,19 +211,28 @@ struct KanbanBoardView: View {
     private let boardColumnSpacing: CGFloat = 16
     private let boardPadding: CGFloat = 16
     private let collapsedColumnWidth: CGFloat = 54
+    private let minFittedColumnWidth: CGFloat = 250
+    private let maxFittedColumnWidth: CGFloat = 420
 
     private func expandedColumnWidth(in windowWidth: CGFloat) -> CGFloat {
-        #if os(macOS)
         let columns = visibleColumns
         let expandedCount = max(1, columns.filter { !collapsedColumnIds.contains($0.id) }.count)
         let collapsedCount = columns.count - expandedCount
-        let targetContentWidth = max(0, windowWidth * 0.9 - boardPadding * 2)
         let totalSpacing = boardColumnSpacing * CGFloat(max(0, columns.count - 1))
         let totalCollapsedWidth = collapsedColumnWidth * CGFloat(collapsedCount)
+        #if os(macOS)
+        let targetContentWidth = max(0, windowWidth * 0.9 - boardPadding * 2)
         let availableForExpanded = targetContentWidth - totalSpacing - totalCollapsedWidth
         return max(220, availableForExpanded / CGFloat(expandedCount))
         #else
-        return 310
+        // Size from the space the window actually has, not the device type, so the
+        // board adapts as iPhone Duo folds/unfolds, in Split View, and on iPad.
+        // When every expanded column fits at a comfortable width, fill the window;
+        // otherwise keep the familiar 310pt phone column and scroll horizontally.
+        let targetContentWidth = max(0, windowWidth - boardPadding * 2)
+        let availableForExpanded = targetContentWidth - totalSpacing - totalCollapsedWidth
+        let fittedWidth = availableForExpanded / CGFloat(expandedCount)
+        return fittedWidth >= minFittedColumnWidth ? min(fittedWidth, maxFittedColumnWidth) : 310
         #endif
     }
 

@@ -1,3 +1,4 @@
+import EventKit
 import SwiftUI
 
 @main
@@ -50,6 +51,12 @@ struct MainTabView: View {
             if newPhase == .active {
                 Task { await boardViewModel.load() }
             }
+        }
+        // Each window has its own board. Reload when Reminders changes, so an edit in
+        // one window (e.g. side by side on iPhone Duo or iPad) shows up in the others,
+        // as do edits made in the Reminders app.
+        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged)) { _ in
+            Task { await boardViewModel.load() }
         }
     }
 }
